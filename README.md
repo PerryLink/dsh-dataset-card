@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-dataset-card-hero-en-dark.webp">
-  <img src="docs/assets/dsh-dataset-card-hero-en-light.webp" width="100%" alt="dsh-dataset-card: people.csv profiled in 5 rows — chk-dc-rows pass, no_license warn and pii_without_ethics fail — with the redacted PII findings and the inspection summary on the right">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-dataset-card/main/docs/assets/dsh-dataset-card-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-dataset-card/main/docs/assets/dsh-dataset-card-hero-en-light.webp" width="100%" alt="dsh-dataset-card: people.csv profiled in 5 rows — chk-dc-rows pass, no_license warn and pii_without_ethics fail — with the redacted PII findings and the inspection summary on the right">
 </picture>
 
 # dsh-dataset-card
@@ -29,8 +29,8 @@
 - **`dataset_card`** — Datasheet-style card: Motivation, Composition (column table), Collection, Preprocessing, Uses, Distribution, Maintenance; missing sections are listed and become SARIF warnings.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-dataset-card-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-dataset-card-flow-v5-light.svg" width="100%" alt="dsh-dataset-card structure: a CSV/TSV/JSON/JSONL dataset is read under a byte and row cap, profiled into column types, missingness and redacted PII, recorded as REP checks with the dataset kept only as a sha256 artifact, and exported as a Datasheet card plus SARIF 2.1.0">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-dataset-card/main/docs/assets/dsh-dataset-card-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-dataset-card/main/docs/assets/dsh-dataset-card-flow-v5-light.svg" width="100%" alt="dsh-dataset-card structure: a CSV/TSV/JSON/JSONL dataset is read under a byte and row cap, profiled into column types, missingness and redacted PII, recorded as REP checks with the dataset kept only as a sha256 artifact, and exported as a Datasheet card plus SARIF 2.1.0">
 </picture>
 
 *Structure: read → profile → record; the `inspection` and `issues[]` are the two outputs, and only the analysis becomes evidence — the dataset itself stays a sha256 artifact. The token labels inside the diagram are the real tool, field and check names, so the same picture serves all five languages.*
@@ -112,7 +112,7 @@ dsh --profile <name> --dump-config | grep dsh-dataset-card
 
 ## Evaluation
 
-![dsh-dataset-card test suite: a real run of the 3 test files — 6 inspection tests, the mount contract and 7 runtime and tool tests all pass](docs/assets/dsh-dataset-card-demo.gif)
+![dsh-dataset-card test suite: a real run of the 3 test files — 6 inspection tests, the mount contract and 7 runtime and tool tests all pass](https://raw.githubusercontent.com/PerryLink/dsh-dataset-card/main/docs/assets/dsh-dataset-card-demo.gif)
 
 *Animated: the real `pnpm test` output on 2026-11-21 (3 test files). The plugin has no CLI, so its own suite is the run — parsing, redaction, the REP record and the Datasheet card.*
 

@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-dataset-card-hero-en-dark.webp">
-  <img src="docs/assets/dsh-dataset-card-hero-en-light.webp" width="100%" alt="dsh-dataset-card: people.csv perfilado en 5 filas — chk-dc-rows pass, no_license warn y pii_without_ethics fail — con los hallazgos de PII ya redactados y el resumen de la inspección a la derecha">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-dataset-card/main/docs/assets/dsh-dataset-card-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-dataset-card/main/docs/assets/dsh-dataset-card-hero-en-light.webp" width="100%" alt="dsh-dataset-card: people.csv perfilado en 5 filas — chk-dc-rows pass, no_license warn y pii_without_ethics fail — con los hallazgos de PII ya redactados y el resumen de la inspección a la derecha">
 </picture>
 
 # dsh-dataset-card
@@ -27,8 +27,8 @@
 - **`dataset_card`** — tarjeta estilo Datasheet: Motivation, Composition (tabla de columnas), Collection, Preprocessing, Uses, Distribution, Maintenance; las secciones ausentes se listan y se convierten en avisos SARIF.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-dataset-card-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-dataset-card-flow-v5-light.svg" width="100%" alt="dsh-dataset-card estructura: un conjunto de datos CSV/TSV/JSON/JSONL se lee bajo un límite de bytes y filas, se perfila en tipos de columna, ausencias y PII redactada, se registra como comprobaciones REP con el conjunto de datos conservado solo como artefacto sha256, y se exporta como tarjeta Datasheet y SARIF 2.1.0">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-dataset-card/main/docs/assets/dsh-dataset-card-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-dataset-card/main/docs/assets/dsh-dataset-card-flow-v5-light.svg" width="100%" alt="dsh-dataset-card estructura: un conjunto de datos CSV/TSV/JSON/JSONL se lee bajo un límite de bytes y filas, se perfila en tipos de columna, ausencias y PII redactada, se registra como comprobaciones REP con el conjunto de datos conservado solo como artefacto sha256, y se exporta como tarjeta Datasheet y SARIF 2.1.0">
 </picture>
 
 *Estructura: leer → perfilar → registrar; `inspection` e `issues[]` son las dos salidas, y solo el análisis se convierte en evidencia — el conjunto de datos en sí queda como un artefacto sha256. Las etiquetas internas del diagrama son los nombres reales de herramientas, campos y comprobaciones, así que la misma imagen sirve para los cinco idiomas.*
@@ -110,7 +110,7 @@ dsh --profile <name> --dump-config | grep dsh-dataset-card
 
 ## Evaluación
 
-![conjunto de pruebas de dsh-dataset-card: una ejecución real de los 3 archivos de prueba — 6 pruebas de inspección, el contrato de montaje y 7 pruebas de tiempo de ejecución y herramientas pasan](docs/assets/dsh-dataset-card-demo.gif)
+![conjunto de pruebas de dsh-dataset-card: una ejecución real de los 3 archivos de prueba — 6 pruebas de inspección, el contrato de montaje y 7 pruebas de tiempo de ejecución y herramientas pasan](https://raw.githubusercontent.com/PerryLink/dsh-dataset-card/main/docs/assets/dsh-dataset-card-demo.gif)
 
 *Animado: la salida real de `pnpm test` el 2026-11-21 (3 archivos de prueba). El plugin no tiene CLI, así que su propio conjunto de pruebas es la ejecución — análisis, redacción, el registro REP y la tarjeta Datasheet.*
 

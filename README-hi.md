@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-dataset-card-hero-en-dark.webp">
-  <img src="docs/assets/dsh-dataset-card-hero-en-light.webp" width="100%" alt="dsh-dataset-card: people.csv 5 पंक्तियों में प्रोफ़ाइल किया गया — chk-dc-rows pass, no_license warn और pii_without_ethics fail — दाईं ओर redact किए गए PII निष्कर्ष और निरीक्षण सारांश के साथ">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-dataset-card/main/docs/assets/dsh-dataset-card-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-dataset-card/main/docs/assets/dsh-dataset-card-hero-en-light.webp" width="100%" alt="dsh-dataset-card: people.csv 5 पंक्तियों में प्रोफ़ाइल किया गया — chk-dc-rows pass, no_license warn और pii_without_ethics fail — दाईं ओर redact किए गए PII निष्कर्ष और निरीक्षण सारांश के साथ">
 </picture>
 
 # dsh-dataset-card
@@ -27,8 +27,8 @@
 - **`dataset_card`** — Datasheet-शैली कार्ड: Motivation, Composition (कॉलम तालिका), Collection, Preprocessing, Uses, Distribution, Maintenance; अनुपस्थित अनुभाग सूचीबद्ध होते हैं और SARIF चेतावनियाँ बनते हैं।
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-dataset-card-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-dataset-card-flow-v5-light.svg" width="100%" alt="dsh-dataset-card संरचना: एक CSV/TSV/JSON/JSONL डेटासेट बाइट और पंक्ति सीमा के अंतर्गत पढ़ा जाता है, कॉलम प्रकार, अनुपस्थिति और redact किए गए PII में प्रोफ़ाइल होता है, REP जाँचों के रूप में दर्ज होता है जिसमें डेटासेट केवल sha256 artifact के रूप में रहता है, और Datasheet कार्ड तथा SARIF 2.1.0 में निर्यात होता है">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-dataset-card/main/docs/assets/dsh-dataset-card-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-dataset-card/main/docs/assets/dsh-dataset-card-flow-v5-light.svg" width="100%" alt="dsh-dataset-card संरचना: एक CSV/TSV/JSON/JSONL डेटासेट बाइट और पंक्ति सीमा के अंतर्गत पढ़ा जाता है, कॉलम प्रकार, अनुपस्थिति और redact किए गए PII में प्रोफ़ाइल होता है, REP जाँचों के रूप में दर्ज होता है जिसमें डेटासेट केवल sha256 artifact के रूप में रहता है, और Datasheet कार्ड तथा SARIF 2.1.0 में निर्यात होता है">
 </picture>
 
 *संरचना: पढ़ें → प्रोफ़ाइल बनाएँ → दर्ज करें; `inspection` और `issues[]` दो आउटपुट हैं, और केवल विश्लेषण साक्ष्य बनता है — डेटासेट स्वयं एक sha256 artifact रहता है। आरेख के अंदर के टोकन लेबल असली टूल, फ़ील्ड और जाँच नाम हैं, इसलिए एक ही चित्र पाँचों भाषाओं के लिए काम करता है।*
@@ -110,7 +110,7 @@ dsh --profile <name> --dump-config | grep dsh-dataset-card
 
 ## मूल्यांकन
 
-![dsh-dataset-card टेस्ट सूट: 3 टेस्ट फ़ाइलों का असली रन — 6 निरीक्षण टेस्ट, माउंट कॉन्ट्रैक्ट और 7 रनटाइम व टूल टेस्ट सभी पास](docs/assets/dsh-dataset-card-demo.gif)
+![dsh-dataset-card टेस्ट सूट: 3 टेस्ट फ़ाइलों का असली रन — 6 निरीक्षण टेस्ट, माउंट कॉन्ट्रैक्ट और 7 रनटाइम व टूल टेस्ट सभी पास](https://raw.githubusercontent.com/PerryLink/dsh-dataset-card/main/docs/assets/dsh-dataset-card-demo.gif)
 
 *एनिमेटेड: 2026-11-21 को असली `pnpm test` का आउटपुट (3 टेस्ट फ़ाइलें)। इस प्लगइन में CLI नहीं है, इसलिए उसका अपना टेस्ट सूट ही रन है — पार्सिंग, redaction, REP रिकॉर्ड और Datasheet कार्ड।*
 
