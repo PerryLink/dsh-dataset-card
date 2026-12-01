@@ -11,7 +11,7 @@
 
 *在行数上限内对 CSV/TSV/JSON/JSONL 做画像，按列名和脱敏后的值模式标记疑似 PII 的列，拒绝把原始行存为证据，并导出带缺失章节警告的 Datasheet 风格卡片。*
 
-[English](README.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
+[English](README.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.9-brightgreen.svg)]()
