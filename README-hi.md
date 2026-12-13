@@ -1,11 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-dataset-card/main/docs/assets/dsh-dataset-card-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-dataset-card/main/docs/assets/dsh-dataset-card-hero-en-light.webp" width="100%" alt="dsh-dataset-card: people.csv 5 पंक्तियों में प्रोफ़ाइल किया गया — chk-dc-rows pass, no_license warn और pii_without_ethics fail — दाईं ओर redact किए गए PII निष्कर्ष और निरीक्षण सारांश के साथ">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-dataset-card/main/docs/assets/dsh-dataset-card-tool-card-2026-12-13.png" width="100%" alt="dsh-dataset-card का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में dataset_card कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और टूल का वास्तविक आउटपुट">
+
+<sub>वास्तविक टूल-परिणाम कार्ड: `dataset_card` छह-पंक्ति वाले सिंथेटिक रोस्टर के लिए Datasheet कार्ड बनाता है — 6 पंक्तियाँ × 6 कॉलम, गोपनीयता जोखिम high (ईमेल और फ़ोन आरक्षित उदाहरण डोमेन हैं; साक्ष्य पैटर्न-आधारित रूप से रिडैक्टेड), 0 अनुपस्थित खंड; उसी टर्न में पहले वास्तविक `dataset_inspect` (6 पंक्तियाँ / 6 कॉलम, 4 PII निष्कर्ष) और `dataset_pii` (risk high) कॉल हुए। कच्ची पंक्तियाँ कभी साक्ष्य भंडार में नहीं गईं — केवल sha256 आर्टिफ़ैक्ट।</sub>
 
 # dsh-dataset-card
+
+वर्तमान संस्करण `0.1.11`।
 
 **डेटासेट को Datasheet के साथ प्रकाशित करें — और प्रकाशित करने से पहले जानें कि व्यक्तिगत डेटा कहाँ है।**
 
@@ -109,6 +110,8 @@ dsh --profile <name> --dump-config | grep dsh-dataset-card
 - मान केवल पैटर्न मिलान के लिए उपयोग होते हैं; कभी लॉग नहीं होते।
 
 ## मूल्यांकन
+
+README का hero अब **वास्तविक टूल-परिणाम स्क्रीनशॉट** है, `docs/assets/dsh-dataset-card-tool-card-2026-12-13.png`: टूल का वास्तविक आउटपुट `make-session.mjs` से होस्ट द्वारा सत्यापित v4 सत्र fixture बनाया गया, अलग `DSH_HOME` में DSH v0.3.0-rc.1 Web UI ने उसे रेंडर किया और Playwright से स्क्रीनशॉट लिया गया (2026-12-13; इस रिपॉज़िटरी में `samples/quickstart` नहीं है, इसलिए इनपुट टूल स्कीमा और README से बनाया गया न्यूनतम वैध इनपुट है और spec में `input_constructed: true` के रूप में चिह्नित है; कैप्चर पाइपलाइन: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md))। पुराने प्रोग्रामेटिक hero, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं।
 
 ![dsh-dataset-card टेस्ट सूट: 3 टेस्ट फ़ाइलों का इलस्ट्रेटिव मॉकअप — 6 निरीक्षण टेस्ट, माउंट कॉन्ट्रैक्ट और 7 रनटाइम व टूल टेस्ट सभी पास](https://raw.githubusercontent.com/PerryLink/dsh-dataset-card/main/docs/assets/dsh-dataset-card-demo.gif)
 

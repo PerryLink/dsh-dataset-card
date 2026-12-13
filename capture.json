@@ -1,0 +1,62 @@
+{
+  "schema": "dsh-capture/v1",
+  "repository": "dsh-dataset-card",
+  "storyboard": [
+    "$ node 00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-x/scripts/gen-specs-x.mjs",
+    "$ node 00-live/fleet-2026-12-13/assets/toolview-capture/build-sessions.mjs <DSH_HOME>/sessions fixtures-x/spec-dsh-dataset-card.json"
+  ],
+  "commands": [
+    "node 00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-x/scripts/gen-specs-x.mjs",
+    "node 00-live/fleet-2026-12-13/assets/toolview-capture/build-sessions.mjs <DSH_HOME>/sessions fixtures-x/spec-dsh-dataset-card.json"
+  ],
+  "renderer": "fixtures-x/scripts/gen-specs-x.mjs + fixtures-x/scripts/capture-real-x.mjs (toolview pipeline)",
+  "size": {
+    "hero": "1280x720",
+    "gif": "960x540",
+    "gifSeconds": 4
+  },
+  "illustrative": true,
+  "illustrativeNote": "Images under docs/assets labelled illustrative are mockups rendered from real command output. The hero image is now a REAL tool-result-card screenshot captured by the toolview pipeline (00-live/fleet-2026-12-13/assets/toolview-capture/README.md): a fixture session built from the tool's real output, rendered by the live DSH v0.3.0-rc.1 Web UI and captured with Playwright. Because these repositories ship no samples/quickstart, the fixture input is a constructed minimal legal input flagged input_constructed: true.",
+  "realCaptures": [
+    {
+      "path": "docs/assets/dsh-dataset-card-tool-card-2026-12-13.png",
+      "kind": "tool-result-card",
+      "real": true,
+      "illustrative": false,
+      "input_constructed": true,
+      "dsh_version": "dsh-v0.3.0-rc.1",
+      "captured_at": "2026-12-13T14:17:51.191Z",
+      "viewport": "1440x900",
+      "browser": "Chromium headless 149.0.7827.55 via Playwright 1.61.1 (--no-sandbox)",
+      "session_id": "toolview-dataset-card-20261213",
+      "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-x/toolview-dataset-card-20261213/session.v4.jsonl",
+      "tool": "dataset_card",
+      "spec_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-x/spec-dsh-dataset-card.json",
+      "session_builder": "make-session.mjs (validate via shipped v4 reader restoreReleasedV4Artifact, then write session.v4.jsonl under an isolated DSH_HOME)",
+      "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-x/scripts/capture-real-x.mjs <token-url-file> toolview-dataset-card-20261213 dataset_card docs/assets/dsh-dataset-card-tool-card-2026-12-13.png facts.json",
+      "pipeline_doc": "00-live/fleet-2026-12-13/assets/toolview-capture/README.md",
+      "selectors": {
+        "tool_card": "[data-tool=\"dataset_card\"]",
+        "card_state_ok": "[data-tool=\"dataset_card\"][data-state=\"ok\"]",
+        "expand_turn_process": "button[data-turn-process]",
+        "expand_tool_group": "button[data-process-activity]",
+        "expand_card": "[data-tool=\"dataset_card\"] [data-disclosure-row]"
+      },
+      "input_note": "The input is constructed six-row synthetic CSV of fictional people on reserved example domains.",
+      "assertions": [
+        "the fixture session declares 3 real tool calls (dataset_inspect → dataset_pii → dataset_card); the capture expands the [data-tool=\"dataset_card\"] card",
+        "card data-state == \"ok\"; the turn activity group \"tools\" (\"已调用工具并搜索代码\") is expanded",
+        "card innerText contains \"dataset_card\" and the real inspection object passed as input",
+        "output is the tool's real render() text starting \"# Dataset card: Synthetic people roster\", with \"| Rows scanned | 6 |\", the Composition table row \"| email | string | 0% | 6 | email |\", \"Privacy findings (redacted)\" and \"_Missing sections: none._\"",
+        "the same fixture session contains the real dataset_inspect (\"6 row(s), 6 column(s); privacy risk high; 4 PII finding(s)\") and dataset_pii (\"risk high; kinds identifier×1, name×1, email×1, phone×1\") outputs",
+        "zero page errors; viewport 1440x900; PNG ≤ 400 KB"
+      ],
+      "image_sha256": "ab9093dd08ba4c354a515d0fb0ddd53e545e5d843600e2cd1b78d56b19a0a4e2",
+      "image_bytes": 111996,
+      "version": "0.1.11",
+      "alt": "dsh-dataset-card real tool-result card: the dataset_card call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real output",
+      "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the dataset_card tool result from a fixture session built with the plugin's real output on a hand-constructed six-row synthetic CSV — 6 rows × 6 columns, privacy risk high (email/phone are reserved example domains, evidence pattern-redacted) and 0 missing Datasheet sections; the same turn first made real dataset_inspect (4 PII findings) and dataset_pii calls, and the raw rows were never stored as evidence. Not a mockup."
+    }
+  ],
+  "heroRealCapture": "docs/assets/dsh-dataset-card-tool-card-2026-12-13.png"
+}

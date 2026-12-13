@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-dataset-card/main/docs/assets/dsh-dataset-card-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-dataset-card/main/docs/assets/dsh-dataset-card-hero-en-light.webp" width="100%" alt="dsh-dataset-card: people.csv profiled in 5 rows — chk-dc-rows pass, no_license warn and pii_without_ethics fail — with the redacted PII findings and the inspection summary on the right">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-dataset-card/main/docs/assets/dsh-dataset-card-tool-card-2026-12-13.png" width="100%" alt="dsh-dataset-card real tool-result card: the dataset_card call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real output">
+
+<sub>Real tool-result card: `dataset_card` renders a Datasheet card for a six-row synthetic roster — 6 rows × 6 columns, privacy risk high (email and phone are reserved example domains; evidence is pattern-redacted), 0 missing sections; the same turn first made real `dataset_inspect` (6 rows / 6 columns, 4 PII findings) and `dataset_pii` (risk high) calls. Raw rows never entered the evidence store — only a sha256 artifact.</sub>
 
 # dsh-dataset-card
 
-当前版本 `0.1.9`。
+Current version `0.1.11`.
 
 **Publish the dataset with a Datasheet — and know where the personal data is before you do.**
 
@@ -111,6 +110,8 @@ dsh --profile <name> --dump-config | grep dsh-dataset-card
 - Values are only ever used for pattern matching; they are not logged.
 
 ## Evaluation
+
+The README hero is now a **real tool-result-card screenshot**, `docs/assets/dsh-dataset-card-tool-card-2026-12-13.png`: the tool's genuine output was turned by `make-session.mjs` into a host-validated v4 session fixture, rendered by the DSH v0.3.0-rc.1 Web UI in an isolated `DSH_HOME`, and captured with Playwright (2026-12-13; this repository ships no `samples/quickstart`, so the input is the smallest legal input constructed from the tool schema and README and the spec flags it `input_constructed: true`; capture pipeline: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). The generated older hero, flow and demo images stay in `docs/assets/` for external links.
 
 ![dsh-dataset-card test suite: a real run of the 3 test files — 6 inspection tests, the mount contract and 7 runtime and tool tests all pass](https://raw.githubusercontent.com/PerryLink/dsh-dataset-card/main/docs/assets/dsh-dataset-card-demo.gif)
 

@@ -1,11 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-dataset-card/main/docs/assets/dsh-dataset-card-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-dataset-card/main/docs/assets/dsh-dataset-card-hero-zh-light.webp" width="100%" alt="dsh-dataset-card 配图：people.csv 的 5 行画像——chk-dc-rows 通过、no_license 记 warn、pii_without_ethics 记 fail；右侧是脱敏后的 PII 发现与画像摘要">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-dataset-card/main/docs/assets/dsh-dataset-card-tool-card-2026-12-13.png" width="100%" alt="dsh-dataset-card 真实工具结果卡片：DeepSeek Harness Web UI 中 dataset_card 工具调用展开后的输入参数与真实输出">
+
+<sub>真实工具结果卡片：`dataset_card` 为 6 行合成花名册生成 Datasheet 卡片 —— 6 行 6 列、隐私风险 high（邮件与电话是保留示例域，证据已按模式脱敏）、缺失小节 0 个；同一轮先真实调用了 `dataset_inspect`（6 行 6 列 / 4 条 PII 发现）与 `dataset_pii`（risk high）。原始行没有进入证据存储，只保留 sha256 工件。</sub>
 
 # dsh-dataset-card
+
+当前版本 `0.1.11`。
 
 **发布数据集时附上一份 Datasheet——并在发布前搞清楚个人数据在哪里。**
 
@@ -109,6 +110,8 @@ dsh --profile <name> --dump-config | grep dsh-dataset-card
 - 值只用于模式匹配，绝不写入日志。
 
 ## 评测
+
+README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-dataset-card-tool-card-2026-12-13.png`：工具的真实输出经 `make-session.mjs` 构造成宿主编校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH v0.3.0-rc.1 Web UI 渲染并用 Playwright 截图（2026-12-13；本仓无 `samples/quickstart`，输入是按工具 schema/README 构造的最小合法输入，spec 中标注 `input_constructed: true`；采集管线见 [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)）。程序生成的旧 hero、流程图与演示图保留在 `docs/assets/` 供外链使用。
 
 ![dsh-dataset-card 测试套件：3 个测试文件的真实运行——6 项画像测试、挂载契约与 7 项运行时和工具测试全部通过](https://raw.githubusercontent.com/PerryLink/dsh-dataset-card/main/docs/assets/dsh-dataset-card-demo.gif)
 

@@ -1,11 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-dataset-card/main/docs/assets/dsh-dataset-card-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-dataset-card/main/docs/assets/dsh-dataset-card-hero-en-light.webp" width="100%" alt="dsh-dataset-card: people.csv perfilado em 5 linhas — chk-dc-rows pass, no_license warn e pii_without_ethics fail — com os achados de PII já redigidos e o resumo da inspeção à direita">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-dataset-card/main/docs/assets/dsh-dataset-card-tool-card-2026-12-13.png" width="100%" alt="Cartão real do resultado de dsh-dataset-card: a chamada dataset_card expandida na interface web do DeepSeek Harness, com os argumentos de entrada e a saída real">
+
+<sub>Cartão real do resultado da ferramenta: `dataset_card` gera um cartão Datasheet para uma lista sintética de seis linhas — 6 linhas × 6 colunas, risco de privacidade high (email e telefone são domínios de exemplo reservados; a evidência é redigida por padrão), 0 seções ausentes; no mesmo turno houve primeiro chamadas reais a `dataset_inspect` (6 linhas / 6 colunas, 4 achados de PII) e `dataset_pii` (risk high). As linhas cruas nunca entraram no armazenamento de evidências — apenas um artefato sha256.</sub>
 
 # dsh-dataset-card
+
+Versão atual `0.1.11`.
 
 **Publique o conjunto de dados com uma Datasheet — e saiba onde estão os dados pessoais antes de fazê-lo.**
 
@@ -109,6 +110,8 @@ dsh --profile <name> --dump-config | grep dsh-dataset-card
 - Os valores só são usados para correspondência de padrões; nunca são registrados em logs.
 
 ## Avaliação
+
+O hero do README é agora uma **captura real do cartão de resultado da ferramenta**, `docs/assets/dsh-dataset-card-tool-card-2026-12-13.png`: a saída real da ferramenta foi transformada por `make-session.mjs` numa sessão fixture v4 validada pelo host, renderizada pela interface web do DSH v0.3.0-rc.1 num `DSH_HOME` isolado e capturada com Playwright (2026-12-13; este repositório não inclui `samples/quickstart`, pelo que a entrada é a entrada legal mínima construída a partir do esquema da ferramenta e do README, marcada `input_constructed: true` no spec; pipeline de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). Os banners hero antigos gerados, o diagrama de fluxo e as imagens de demonstração permanecem em `docs/assets/` para ligações externas.
 
 ![conjunto de testes do dsh-dataset-card: uma mockup ilustrativo (saída real renderizada) dos 3 arquivos de teste — 6 testes de inspeção, o contrato de montagem e 7 testes de execução e ferramentas passam](https://raw.githubusercontent.com/PerryLink/dsh-dataset-card/main/docs/assets/dsh-dataset-card-demo.gif)
 
