@@ -7,7 +7,7 @@
 
 # dsh-dataset-card
 
-当前版本 `0.1.8`。
+当前版本 `0.1.9`。
 
 **Publish the dataset with a Datasheet — and know where the personal data is before you do.**
 
@@ -113,6 +113,8 @@ dsh --profile <name> --dump-config | grep dsh-dataset-card
 ## Evaluation
 
 ![dsh-dataset-card test suite: a real run of the 3 test files — 6 inspection tests, the mount contract and 7 runtime and tool tests all pass](https://raw.githubusercontent.com/PerryLink/dsh-dataset-card/main/docs/assets/dsh-dataset-card-demo.gif)
+
+*Illustrative mockup — frames rendered from the real command output; not a screenshot.*
 
 *Animated: the real `pnpm test` output on 2026-11-21 (3 test files). The plugin has no CLI, so its own suite is the run — parsing, redaction, the REP record and the Datasheet card.*
 

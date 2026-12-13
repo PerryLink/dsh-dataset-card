@@ -112,6 +112,8 @@ dsh --profile <name> --dump-config | grep dsh-dataset-card
 
 ![dsh-dataset-card 测试套件：3 个测试文件的真实运行——6 项画像测试、挂载契约与 7 项运行时和工具测试全部通过](https://raw.githubusercontent.com/PerryLink/dsh-dataset-card/main/docs/assets/dsh-dataset-card-demo.gif)
 
+*示意渲染（Illustrative mockup）：由真实命令输出渲染的示意帧，不是真实截图。*
+
 *动图是 2026-11-21 真实 `pnpm test` 的输出（3 个测试文件）。该插件没有 CLI，因此用它自己的测试套件作为一次真实运行——解析、脱敏、REP 记录与 Datasheet 卡片。*
 
 **14 个测试**：带引号的 CSV 解析（内嵌逗号、转义引号、换行）、类型推断、列画像与缺失情况、按列名和值模式检测 PII 并断言不泄漏、缺许可证与有 PII 却无伦理声明的问题、JSON/TSV 解析、行数上限截断、运行时（记录有效性、仅含分析结果的证据、sha256 数据 artifact）、路径穿越/不支持的格式/超大文件/解析错误/形状不符的拒绝、畸形 inspection 的工具防护、工具 schema、inspect→pii→card 端到端、失败分支、包契约。

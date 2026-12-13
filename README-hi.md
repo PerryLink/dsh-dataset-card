@@ -110,7 +110,7 @@ dsh --profile <name> --dump-config | grep dsh-dataset-card
 
 ## मूल्यांकन
 
-![dsh-dataset-card टेस्ट सूट: 3 टेस्ट फ़ाइलों का असली रन — 6 निरीक्षण टेस्ट, माउंट कॉन्ट्रैक्ट और 7 रनटाइम व टूल टेस्ट सभी पास](https://raw.githubusercontent.com/PerryLink/dsh-dataset-card/main/docs/assets/dsh-dataset-card-demo.gif)
+![dsh-dataset-card टेस्ट सूट: 3 टेस्ट फ़ाइलों का इलस्ट्रेटिव मॉकअप — 6 निरीक्षण टेस्ट, माउंट कॉन्ट्रैक्ट और 7 रनटाइम व टूल टेस्ट सभी पास](https://raw.githubusercontent.com/PerryLink/dsh-dataset-card/main/docs/assets/dsh-dataset-card-demo.gif)
 
 *एनिमेटेड: 2026-11-21 को असली `pnpm test` का आउटपुट (3 टेस्ट फ़ाइलें)। इस प्लगइन में CLI नहीं है, इसलिए उसका अपना टेस्ट सूट ही रन है — पार्सिंग, redaction, REP रिकॉर्ड और Datasheet कार्ड।*
 
