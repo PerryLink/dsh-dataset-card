@@ -3,8 +3,8 @@
  *
  * It intentionally does not try to be a full RFC 4180 implementation: quoted
  * fields with escaped quotes and embedded newlines are supported, everything
- * else is treated literally. Malformed rows are reported, never silently
- * repaired.
+ * else is treated literally. The dataset reader rejects ragged rows instead
+ * of silently repairing them.
  *
  * @module dsh-dataset-card/table
  */

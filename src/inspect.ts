@@ -64,13 +64,20 @@ const NAME_RULES: ReadonlyArray<{ kind: PiiKind; risk: PiiFinding['risk']; patte
   { kind: 'email', risk: 'high', pattern: /e[-_]?mail|邮箱|邮件/iu },
   { kind: 'phone', risk: 'high', pattern: /phone|mobile|tel(?:ephone)?|手机|电话/iu },
   { kind: 'identifier', risk: 'high', pattern: /^(?:patient|subject|participant)?[_-]?id$|uuid|ssn|national[_-]?id|mrn|学号|身份证/iu },
-  { kind: 'name', risk: 'medium', pattern: /^(?:full[_-]?name|name|first[_-]?name|last[_-]?name|surname|given[_-]?name|姓名|名字)$/iu },
+  { kind: 'name', risk: 'medium', pattern: /(?:^|[_-])(?:full[_-]?name|name|first[_-]?name|last[_-]?name|surname|given[_-]?name)$|姓名$|名字$/iu },
   { kind: 'address', risk: 'medium', pattern: /address|street|postal|zip|地址/iu },
   { kind: 'date_of_birth', risk: 'medium', pattern: /dob|birth|出生/iu },
   { kind: 'ip', risk: 'low', pattern: /ip(?:[_-]?address)?$/iu },
 ]
 
 /** Value patterns and their redaction. */
+const DATE_LIKE = /^(?:\d{4}[-/.]\d{1,2}[-/.]\d{1,2}|\d{1,2}[-/.]\d{1,2}[-/.]\d{2,4})(?:[T\s]\d{1,2}:\d{2}(?::\d{2})?(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2})?)?$/
+
+/** ISO and slash/dot dates are not phone numbers, however many digits they use. */
+function isDateLike(value: string): boolean {
+  return DATE_LIKE.test(value.trim())
+}
+
 const VALUE_RULES: ReadonlyArray<{ kind: PiiKind; pattern: RegExp; redact: (match: string) => string }> = [
   { kind: 'email', pattern: /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/gu, redact: () => '***@***.***' },
   { kind: 'phone', pattern: /(?:\+?86[- ]?)?1[3-9]\d{9}\b/gu, redact: () => '1**********' },
@@ -92,6 +99,7 @@ export function detectPii(column: string, values: readonly string[]): PiiFinding
     let count = 0
     let redacted = ''
     for (const value of values) {
+      if (rule.kind === 'phone' && isDateLike(value)) continue
       rule.pattern.lastIndex = 0
       const match = rule.pattern.exec(value)
       if (match === null) continue
@@ -113,15 +121,20 @@ export function riskOf(pii: readonly PiiFinding[]): DatasetInspection['risk'] {
 
 /** Parse a file body into columns and rows. */
 export function parseDataset(body: string, format: DatasetFormat, maxRows: number): { columns: string[]; rows: string[][]; truncated: boolean } {
+  const text = body.replace(/^\uFEFF/u, '')
   if (format === 'csv' || format === 'tsv') {
-    const rows = parseDelimited(body, format === 'csv' ? ',' : '\t')
+    const rows = parseDelimited(text, format === 'csv' ? ',' : '\t')
     if (rows.length === 0) throw new TableError('EMPTY', 'the table has no rows')
     const header = rows[0]!
-    const data = rows.slice(1, maxRows + 1)
-    return { columns: header, rows: data, truncated: rows.length - 1 > maxRows }
+    const dataRows = rows.slice(1).filter(row => !(row.length === 1 && row[0] === ''))
+    const malformed = dataRows.findIndex(row => row.length !== header.length)
+    if (malformed !== -1) {
+      throw new TableError('INVALID_SHAPE', `data row ${malformed + 2} has ${dataRows[malformed]!.length} fields; the header has ${header.length}`)
+    }
+    return { columns: header, rows: dataRows.slice(0, maxRows), truncated: dataRows.length > maxRows }
   }
   if (format === 'json') {
-    const parsed = JSON.parse(body) as unknown
+    const parsed = JSON.parse(text) as unknown
     if (!Array.isArray(parsed)) throw new TableError('EMPTY', 'JSON datasets must be an array of objects')
     if (parsed.some(object => typeof object !== 'object' || object === null || Array.isArray(object))) {
       throw new TableError('INVALID_SHAPE', 'JSON datasets must be an array of objects')
@@ -130,7 +143,7 @@ export function parseDataset(body: string, format: DatasetFormat, maxRows: numbe
     const columns = [...new Set(objects.flatMap(object => Object.keys(object)))]
     return { columns, rows: objects.map(object => columns.map(column => object[column] === undefined ? '' : String(object[column]))), truncated: parsed.length > maxRows }
   }
-  const lines = body.split('\n').filter(line => line.trim() !== '')
+  const lines = text.split('\n').filter(line => line.trim() !== '')
   if (lines.length === 0) throw new TableError('EMPTY', 'the JSONL file is empty')
   const objects = lines.slice(0, maxRows).map((line, index) => {
     const object = JSON.parse(line) as unknown

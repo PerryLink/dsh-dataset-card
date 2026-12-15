@@ -11,6 +11,7 @@
 import { createHash } from 'node:crypto'
 import { mkdir, readFile, realpath, stat, writeFile } from 'node:fs/promises'
 import path from 'node:path'
+import { TextDecoder } from 'node:util'
 import {
   EvidenceStore,
   RepStoreError,
@@ -82,6 +83,17 @@ export function formatOf(file: string): DatasetFormat {
   throw new DcError('UNSUPPORTED_FORMAT', `unsupported dataset extension "${extension}"; use .csv, .tsv, .json or .jsonl`)
 }
 
+/** Decode UTF-8 with or without BOM, plus UTF-16 with BOM; invalid UTF-8 is a parse error. */
+function decodeDataset(bytes: Uint8Array): string {
+  if (bytes[0] === 0xff && bytes[1] === 0xfe) return new TextDecoder('utf-16le').decode(bytes.subarray(2))
+  if (bytes[0] === 0xfe && bytes[1] === 0xff) return new TextDecoder('utf-16be').decode(bytes.subarray(2))
+  try {
+    return new TextDecoder('utf-8', { fatal: true }).decode(bytes)
+  } catch {
+    throw new DcError('PARSE_ERROR', 'dataset is not valid UTF-8; convert it to UTF-8 (UTF-16 with BOM is also supported)')
+  }
+}
+
 /** The runtime. */
 export class DatasetRuntime {
   readonly config: ResolvedConfig
@@ -141,7 +153,8 @@ export class DatasetRuntime {
     if (typeof request.path !== 'string') throw new DcError('INVALID_INPUT', 'path is required')
     const file = await this.resolve(request.path)
     const format = formatOf(file.absolute)
-    const body = await readFile(file.absolute, 'utf8')
+    const bodyBytes = await readFile(file.absolute)
+    const body = decodeDataset(bodyBytes)
     let inspection: DatasetInspection
     try {
       inspection = inspectDataset(
@@ -172,7 +185,7 @@ export class DatasetRuntime {
         ...(issue.code === 'pii_without_ethics' ? { actual: { risk: inspection.risk, pii: inspection.pii.map(finding => ({ column: finding.column, kind: finding.kind, risk: finding.risk })) } } : {}),
       })),
     ]
-    const datasetHash = `sha256:${createHash('sha256').update(await readFile(file.absolute)).digest('hex')}`
+    const datasetHash = `sha256:${createHash('sha256').update(bodyBytes).digest('hex')}`
     const artifacts: Artifact[] = [{ artifactId: stableId('art', ['dataset', file.id]), kind: 'data', path: file.id, hash: datasetHash as `sha256:${string}`, description: 'dataset file (hash only; contents not stored)' }]
     const port = this.port()
     try {

@@ -71,6 +71,15 @@ describe('runtime', () => {
     await writeFile(path.join(workspace, 'scalar.jsonl'), '42\n', 'utf8')
     await expect(runtime().inspect({ path: 'scalar.jsonl' })).rejects.toMatchObject({ code: 'PARSE_ERROR' })
   })
+
+  it('reads BOM-prefixed UTF-8 and UTF-16 datasets', async () => {
+    await writeFile(path.join(workspace, 'bom.csv'), '\uFEFFid,name\n1,Alice\n', 'utf8')
+    const bom = await runtime().inspect({ path: 'bom.csv', license: 'CC BY 4.0', ethics: 'consent' })
+    expect(bom.inspection.columns.map(column => column.name)).toEqual(['id', 'name'])
+    await writeFile(path.join(workspace, 'utf16.json'), Buffer.concat([Buffer.from([0xff, 0xfe]), Buffer.from('[{"id":1}]', 'utf16le')]))
+    const utf16 = await runtime().inspect({ path: 'utf16.json', license: 'CC BY 4.0', ethics: 'consent' })
+    expect(utf16.inspection.columns.map(column => column.name)).toEqual(['id'])
+  })
 })
 
 describe('tools', () => {

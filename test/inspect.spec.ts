@@ -70,4 +70,36 @@ describe('inspection', () => {
     expect(inspection.truncated).toBe(true)
     expect(inspection.issues.some(issue => issue.code === 'scan_truncated')).toBe(true)
   })
+
+  it('does not mistake ISO dates for phone numbers', () => {
+    const dated = 'visit_date,score\n2024-01-01,5\n2024-02-03,7\n2024-03-04T10:30:00Z,9\n'
+    const inspection = inspectDataset({ label: 'visits.csv', format: 'csv', bytes: dated.length, body: dated }, { maxRows: 100, license: 'CC BY 4.0', ethics: 'none' })
+    expect(inspection.pii.filter(finding => finding.kind === 'phone')).toEqual([])
+    expect(inspection.risk).toBe('none')
+    expect(inspection.columns.find(column => column.name === 'visit_date')?.type).toBe('date')
+  })
+
+  it('still flags real formatted phone numbers', () => {
+    const phones = 'contact\n+1 555-123-4567\n13800138000\n'
+    const inspection = inspectDataset({ label: 'phones.csv', format: 'csv', bytes: phones.length, body: phones }, { maxRows: 100, license: 'CC BY 4.0', ethics: 'consent' })
+    expect(inspection.pii.some(finding => finding.kind === 'phone')).toBe(true)
+  })
+
+  it('strips a UTF-8 BOM and ignores blank CSV lines', () => {
+    const bom = '\uFEFFid,name\n1,Alice\n\n2,Bob\n'
+    const inspection = inspectDataset({ label: 'bom.csv', format: 'csv', bytes: bom.length, body: bom }, { maxRows: 100, license: 'CC BY 4.0', ethics: 'consent' })
+    expect(inspection.columns.map(column => column.name)).toEqual(['id', 'name'])
+    expect(inspection.rowsScanned).toBe(2)
+  })
+
+  it('rejects a ragged CSV row instead of shifting columns silently', () => {
+    const ragged = 'a,b,c\n1,2,3\n4,5\n'
+    expect(() => inspectDataset({ label: 'ragged.csv', format: 'csv', bytes: ragged.length, body: ragged }, { maxRows: 100, license: 'CC BY 4.0' })).toThrow(/header has 3/)
+  })
+
+  it('recognises a name column with a prefixed column name', () => {
+    const csv = 'patient_name,score\nAlice,1\n'
+    const inspection = inspectDataset({ label: 'names.csv', format: 'csv', bytes: csv.length, body: csv }, { maxRows: 100, license: 'CC BY 4.0', ethics: 'consent' })
+    expect(inspection.pii.some(finding => finding.kind === 'name' && finding.column === 'patient_name')).toBe(true)
+  })
 })
