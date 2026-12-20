@@ -6,7 +6,7 @@
 
 # dsh-dataset-card
 
-Versión actual `0.1.13`.
+Versión actual `0.1.14`.
 
 **Publica el conjunto de datos con una Datasheet — y sabe dónde están los datos personales antes de hacerlo.**
 
