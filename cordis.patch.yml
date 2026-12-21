@@ -3,7 +3,7 @@
 # Every key below is a Config field (Schemastery schema); invalid values fail the
 # profile load loudly. Only the analysis is stored as evidence; raw rows never are.
 - insert:
-    - id: dsh-dataset-card
+    - id: perrylink-dataset-card
       name: dsh-dataset-card
       config:
         enabled: true
