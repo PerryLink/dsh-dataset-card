@@ -21,6 +21,10 @@ Versão atual `0.1.16`.
 
 ---
 
+<!-- automd:npm-downloads -->
+> Downloads acumulados no npm: **3,245** (2026-11-08 a 2026-12-21, [API oficial](https://api.npmjs.org/downloads/point/2026-11-08:2026-12-21/dsh-dataset-card); contagem bruta do npm incl. CI/espelhos/bots)
+<!-- /automd:npm-downloads -->
+
 ## O que faz
 
 - **`dataset_inspect`** — leitura limitada de `.csv`/`.tsv`/`.json`/`.jsonl`: nomes de coluna, tipos inferidos, ausências, cardinalidade amostrada e achados de PII a partir de nomes de coluna e padrões de valores (email, telefone, documento nacional, IPv4, colunas de nome/endereço/data de nascimento/IP). As declarações de licença e ética são entradas; sua ausência vira um problema.
@@ -93,14 +97,7 @@ dsh --profile <name> --dump-config | grep dsh-dataset-card
 
 ## Configuração
 
-| Chave | Padrão | Significado |
-|---|---|---|
-| `enabled` | `true` | `false` não monta nada |
-| `root` | `.dataset-card` | raiz do armazenamento e dos registros |
-| `workspaceRoot` | `process.cwd()` | os caminhos do conjunto de dados devem resolver dentro dele |
-| `maxBytes` | `20971520` | limite de tamanho (falha, nunca trunca) |
-| `maxRows` | `10000` | linhas varridas para o perfil |
-| `persist` | `true` | armazena a análise (não as linhas) como evidência REP |
+Os limites de linhas, as codificações suportadas, as regras de padrões de PII e os parâmetros completos das ferramentas estão documentados em [docs/configuration.md](docs/configuration.md).
 
 ## Limites de segurança
 

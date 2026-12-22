@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "数据集 Datasheet",
-    "description": "发布数据集时附上一份 Datasheet——并在发布前搞清楚个人数据在哪里。对 CSV/TSV/JSON/JSONL 做画像，按列名与脱敏值模式标记疑似 PII，拒绝把原始行存为证据。"
+    "description": "发布数据集时附上一份 Datasheet：对 CSV/TSV/JSON/JSONL 做限额画像，按列名与脱敏模式识别个人数据风险，仅将分析摘要存入 REP 证据库。",
+    "detail": "提供 dataset_inspect、dataset_pii 与 dataset_card 三个工具，输出类型/缺失率/基数表、脱敏 PII 发现清单、Datasheet 缺项警告与 SARIF 2.1.0 诊断。"
   }
 }
