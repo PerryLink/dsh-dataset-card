@@ -25,7 +25,7 @@ import {
   type Evidence,
   type ResearchRecord,
   type Snapshot,
-} from '@perrylink/dsh-research-core'
+} from 'dsh-research-core'
 import type { ResolvedConfig } from './config.ts'
 import { buildCard, renderCardSarif, type CardInput, type DatasetCard } from './card.ts'
 import { inspectDataset, type DatasetFormat, type DatasetInspection } from './inspect.ts'
