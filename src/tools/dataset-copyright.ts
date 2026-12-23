@@ -10,7 +10,12 @@ import {
   type CopyrightAuditOptions,
   type CopyrightAuditReport,
   type DatasetBomEntry,
+  type DatasetModality,
 } from '../copyright/audit.ts'
+import {
+  discoverLocalDatasetMetadata,
+  type DiscoveredDatasetResult,
+} from '../copyright/discover.ts'
 import { ERROR_SCHEMA } from './shared.ts'
 
 const COPYRIGHT_AUDIT_OUTPUT_SCHEMA = {
@@ -30,6 +35,17 @@ const ATTRIBUTION_OUTPUT_SCHEMA = {
     ok: { type: 'boolean', required: true },
     attributionManifest: { type: 'json' },
     disclaimer: { type: 'string' },
+    error: ERROR_SCHEMA,
+  },
+} as const
+
+const DISCOVER_OUTPUT_SCHEMA = {
+  type: 'object',
+  additionalProperties: false,
+  properties: {
+    ok: { type: 'boolean', required: true },
+    discovered: { type: 'json' },
+    report: { type: 'json' },
     error: ERROR_SCHEMA,
   },
 } as const
@@ -135,6 +151,111 @@ export function makeDatasetAttributionManifestTool() {
         ok: true as const,
         attributionManifest: report.attributionManifest as never,
         disclaimer: report.disclaimer,
+      }
+    },
+  })
+}
+
+export function makeDatasetCopyrightDiscoverTool() {
+  return defineTool({
+    name: 'dataset_copyright_discover',
+    description:
+      'Scan one or more local dataset directories offline for HuggingFace README.md YAML frontmatter, dataset_info.json, datapackage.json, Croissant JSON-LD, LICENSE, and NOTICE files, normalize into DatasetBomEntry records, and optionally run dataset_copyright_audit immediately.',
+    parameters: {
+      dirPath: {
+        type: 'string',
+        description: 'Single local dataset directory path to inspect.',
+      },
+      dirPaths: {
+        type: 'json',
+        description: 'Optional array of local dataset directory paths for mixture Data-BOM discovery.',
+      },
+      modality: {
+        type: 'string',
+        description: 'Optional default modality override (text | code | image | audio | video | multimodal).',
+      },
+      runAudit: {
+        type: 'boolean',
+        description: 'Whether to immediately run auditTrainingCopyright on discovered entries (default: true).',
+      },
+      commercialUse: {
+        type: 'boolean',
+        description: 'Commercial use flag passed to auditTrainingCopyright (default: true).',
+      },
+      jurisdictions: {
+        type: 'json',
+        description: 'Jurisdictions array passed to auditTrainingCopyright (default: ["CN"]).',
+      },
+    },
+    output: {
+      schema: DISCOVER_OUTPUT_SCHEMA,
+      render: (_args, value) => {
+        if (!value.ok) {
+          return [{ type: 'text', text: `dataset_copyright_discover failed (${value.error?.code ?? 'ERROR'}): ${value.error?.message ?? 'unknown error'}` }]
+        }
+        const discovered = (value.discovered as readonly DiscoveredDatasetResult[] | undefined) ?? []
+        const lines = [`dataset_copyright_discover: scanned ${discovered.length} director(y|ies)`]
+        for (const item of discovered) {
+          lines.push(
+            `- ${item.entry.datasetId}: license=${item.entry.license ?? 'UNKNOWN'} modality=${item.entry.modality} files=[${item.discoveredFiles.join(', ')}]`,
+          )
+        }
+        const report = value.report as CopyrightAuditReport | undefined
+        if (report) {
+          lines.push('', report.checklistMarkdown)
+        }
+        return [{ type: 'text', text: lines.join('\n') }]
+      },
+    },
+    async execute(args: unknown) {
+      const req = args as {
+        dirPath?: string
+        dirPaths?: string[]
+        modality?: DatasetModality
+        runAudit?: boolean
+        commercialUse?: boolean
+        jurisdictions?: ('CN' | 'EU' | 'US')[]
+      }
+      const targets: string[] = []
+      if (typeof req.dirPath === 'string' && req.dirPath.trim()) targets.push(req.dirPath.trim())
+      if (Array.isArray(req.dirPaths)) {
+        for (const p of req.dirPaths) {
+          if (typeof p === 'string' && p.trim()) targets.push(p.trim())
+        }
+      }
+      if (targets.length === 0) {
+        return {
+          ok: false as const,
+          error: { code: 'INVALID_INPUT', message: 'Provide dirPath or a non-empty dirPaths array.' },
+        }
+      }
+      try {
+        const discovered: DiscoveredDatasetResult[] = []
+        for (const dir of targets) {
+          discovered.push(
+            await discoverLocalDatasetMetadata(dir, req.modality !== undefined ? { modality: req.modality } : {}),
+          )
+        }
+        const shouldAudit = req.runAudit ?? true
+        const report = shouldAudit
+          ? auditTrainingCopyright(
+              discovered.map((d) => d.entry),
+              {
+                commercialUse: req.commercialUse ?? true,
+                jurisdictions: req.jurisdictions ?? ['CN'],
+              },
+            )
+          : undefined
+        return {
+          ok: true as const,
+          discovered: discovered as never,
+          ...(report !== undefined ? { report: report as never } : {}),
+        }
+      } catch (err) {
+        return {
+          ok: false as const,
+          error: { code: 'DISCOVER_FAILED', message: err instanceof Error ? err.message : String(err) },
+        }
       }
     },
   })

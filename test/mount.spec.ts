@@ -25,8 +25,10 @@ describe('mount', () => {
     apply(makeCtx(), { enabled: false })
     expect(names).toEqual([])
     apply(makeCtx(), { enabled: true })
-    expect(names).toHaveLength(5)
-    expect(new Set(names).size).toBe(5)
-    expect(names).toEqual(expect.arrayContaining(['dataset_copyright_audit', 'dataset_attribution_manifest']))
+    expect(names).toHaveLength(6)
+    expect(new Set(names).size).toBe(6)
+    expect(names).toEqual(
+      expect.arrayContaining(['dataset_copyright_audit', 'dataset_attribution_manifest', 'dataset_copyright_discover']),
+    )
   })
 })

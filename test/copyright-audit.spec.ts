@@ -59,4 +59,55 @@ describe('auditTrainingCopyright (v2 Data-BOM copyright checklist)', () => {
     expect(report.attributionManifest).toHaveLength(1)
     expect(report.attributionManifest[0]?.attributionText).toBe('Synthetic Open Corpus Authors (2026)')
   })
+
+  it('discovers HuggingFace README YAML, Croissant JSON-LD, and NOTICE from a local directory', async () => {
+    const fs = await import('node:fs/promises')
+    const os = await import('node:os')
+    const path = await import('node:path')
+    const { discoverLocalDatasetMetadata } = await import('../src/copyright/discover.ts')
+
+    const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'dsh-dc-discover-'))
+    try {
+      await fs.writeFile(
+        path.join(dir, 'README.md'),
+        [
+          '---',
+          'pretty_name: Synthetic CN-QA Corpus',
+          'license: cc-by-4.0',
+          'task_categories:',
+          '  - text-generation',
+          'source_datasets:',
+          '  - urn:synthetic:upstream-qa',
+          '---',
+          '# Synthetic CN-QA Corpus',
+        ].join('\n'),
+        'utf8',
+      )
+      await fs.writeFile(
+        path.join(dir, 'croissant.json'),
+        JSON.stringify({
+          '@context': 'mlcommons-croissant-v1',
+          name: 'Synthetic CN-QA Corpus',
+          datePublished: '2026-11-15',
+        }),
+        'utf8',
+      )
+      await fs.writeFile(path.join(dir, 'NOTICE'), 'Copyright 2026 Synthetic Lab. Licensed under CC-BY-4.0.', 'utf8')
+
+      const discovered = await discoverLocalDatasetMetadata(dir)
+      expect(discovered.discoveredFiles).toEqual(expect.arrayContaining(['README.md', 'croissant.json', 'NOTICE']))
+      expect(discovered.entry.name).toBe('Synthetic CN-QA Corpus')
+      expect(discovered.entry.license).toBe('cc-by-4.0')
+      expect(discovered.entry.modality).toBe('text')
+      expect(discovered.entry.snapshotDate).toBe('2026-11-15')
+      expect(discovered.entry.revisionOrSha256).toMatch(/^sha256:[0-9a-f]{64}$/u)
+      expect(discovered.entry.noticeText).toContain('Synthetic Lab')
+
+      const audit = auditTrainingCopyright([discovered.entry], { commercialUse: true, jurisdictions: ['CN'] })
+      expect(audit.blocked).toBe(false)
+      expect(audit.attributionManifest).toHaveLength(1)
+    } finally {
+      await fs.rm(dir, { recursive: true, force: true })
+    }
+  })
 })
