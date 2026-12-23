@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-23
+
+### Added
+
+- Offline training-data copyright checklist and Data-BOM audit (license laundering, CC-BY-NC, OpenRAIL-M, personality/biometric gates, synthetic-data lineage, teacher-model ToS, TC260-003 and EU AI Act checks) with attribution tooling.
+
 ## [0.1.17] - 2026-12-23
 
 - Maintenance release: sync the latest repository state, metadata and documentation.

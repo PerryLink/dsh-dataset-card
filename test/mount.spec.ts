@@ -1,5 +1,5 @@
 /**
- * Mount contract: disabled mounts nothing; enabled mounts exactly three tools.
+ * Mount contract: disabled mounts nothing; enabled mounts exactly five tools.
  * @module test/mount.spec
  */
 
@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest'
 import { apply } from '../src/index.ts'
 
 describe('mount', () => {
-  it('honours enabled and registers three unique tools', () => {
+  it('honours enabled and registers five unique tools', () => {
     const names: string[] = []
     const makeCtx = (): never =>
       ({
@@ -25,7 +25,8 @@ describe('mount', () => {
     apply(makeCtx(), { enabled: false })
     expect(names).toEqual([])
     apply(makeCtx(), { enabled: true })
-    expect(names).toHaveLength(3)
-    expect(new Set(names).size).toBe(3)
+    expect(names).toHaveLength(5)
+    expect(new Set(names).size).toBe(5)
+    expect(names).toEqual(expect.arrayContaining(['dataset_copyright_audit', 'dataset_attribution_manifest']))
   })
 })

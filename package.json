@@ -1,6 +1,6 @@
 {
   "name": "dsh-dataset-card",
-  "version": "0.1.17",
+  "version": "0.2.0",
   "description": "Dataset documentation for DeepSeek Harness: bounded CSV/TSV/JSON/JSONL profiling (types, missingness, cardinality), redacted PII detection, Datasheet-style cards with gap warnings, Markdown/JSON/SARIF output and REP evidence (stores analysis summaries only).",
   "author": "PerryLink contributors",
   "repository": {

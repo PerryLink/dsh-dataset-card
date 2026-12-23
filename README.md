@@ -33,6 +33,7 @@ Run `dataset_inspect` on a local dataset file, review grouped privacy risks with
 - **Bounded Dataset Profiling (`dataset_inspect`)**: Reads `.csv`, `.tsv`, `.json`, and `.jsonl` files up to a safe row cap, reporting column names, inferred types, missingness, sampled cardinality, and pattern-redacted PII matches (email, phone, national ID, IPv4, name/address/DOB/IP columns).
 - **Grouped Privacy Risk Summary (`dataset_pii`)**: Aggregates redacted PII findings by category and risk level and recommends concrete next steps (de-identify, restrict access, or record informed consent).
 - **7-Section Datasheet Generator (`dataset_card`)**: Produces a structured Datasheet covering Motivation, Composition (column table), Collection, Preprocessing, Uses, Distribution, and Maintenance, emitting SARIF warnings for any missing sections or absent license/ethics statements.
+- **Training Data Copyright Checklist & Data-BOM (`dataset_copyright_audit`, `dataset_attribution_manifest`)**: Audits single or multi-source training mixtures offline with normalized DAG weights, strictest-wins contamination propagation, license-laundering heuristics, `CC-BY-NC` commercial blocking, ShareAlike/OpenRAIL-M flow-down, CN biometric/personality gate (Civil Code Art. 1023), synthetic teacher ToS & GB 45438—2025 labeling checks, TC260-003 sampling thresholds, EU AI Act Art. 53(1)(d) summary generation, and an item-by-item checkable Markdown checklist.
 
 ## How It Works
 
@@ -49,6 +50,8 @@ Run `dataset_inspect` on a local dataset file, review grouped privacy risks with
 | `dataset_inspect` | Profiles `.csv`/`.tsv`/`.json`/`.jsonl` schema, missingness, cardinality, and redacted PII patterns |
 | `dataset_pii` | Groups redacted PII findings by kind and risk level with concrete remediation actions |
 | `dataset_card` | Generates a 7-section Datasheet Markdown card with missing-section SARIF warnings |
+| `dataset_copyright_audit` | Audits a single dataset or mixture Data-BOM offline and renders a checkable copyright compliance checklist |
+| `dataset_attribution_manifest` | Generates a structured NOTICE / ATTRIBUTION and OpenRAIL Attachment A flow-down manifest |
 
 ## Configuration
 

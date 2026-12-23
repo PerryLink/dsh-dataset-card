@@ -1,7 +1,8 @@
 /**
  * `dsh-dataset-card` — dataset profile, redacted PII scan and Datasheet export.
  *
- * Three tools: dataset_inspect, dataset_pii, dataset_card. Only the analysis is
+ * Five tools: dataset_inspect, dataset_pii, dataset_card, dataset_copyright_audit,
+ * dataset_attribution_manifest. Only the analysis is
  * stored as evidence; the raw rows never are.
  *
  * Function plugin — no default export.
@@ -14,6 +15,7 @@ import { DatasetRuntime, type EvidencePort } from './runtime.ts'
 import { makeDatasetCardTool } from './tools/dataset-card.ts'
 import { makeDatasetInspectTool } from './tools/dataset-inspect.ts'
 import { makeDatasetPiiTool } from './tools/dataset-pii.ts'
+import { makeDatasetAttributionManifestTool, makeDatasetCopyrightAuditTool } from './tools/dataset-copyright.ts'
 
 /** Cordis plugin name. */
 export const name = 'dataset-card'
@@ -35,9 +37,12 @@ export type { DcErrorCode, DcRuntimeOptions, EvidencePort, InspectValue } from '
 export { makeDatasetInspectTool } from './tools/dataset-inspect.ts'
 export { makeDatasetPiiTool } from './tools/dataset-pii.ts'
 export { makeDatasetCardTool } from './tools/dataset-card.ts'
+export { makeDatasetCopyrightAuditTool, makeDatasetAttributionManifestTool } from './tools/dataset-copyright.ts'
+export { auditTrainingCopyright, buildEuAiActSummary, renderCopyrightChecklistMarkdown, COPYRIGHT_AUDIT_DISCLAIMER } from './copyright/audit.ts'
+export type { AttributionEntry, ChecklistItem, ComplianceStatus, CopyrightAuditOptions, CopyrightAuditReport, DatasetBomEntry, DatasetModality, EuAiActSummary } from './copyright/audit.ts'
 
 /**
- * Mount the three tools.
+ * Mount the five tools.
  * @param ctx - the plugin context (host).
  * @param config - raw plugin config.
  */
@@ -56,4 +61,6 @@ export function apply(ctx: Context, config: ConfigShape): void {
   ctx.effect(() => ctx.tools.register(makeDatasetInspectTool(runtime)), 'dataset-card: dataset_inspect tool')
   ctx.effect(() => ctx.tools.register(makeDatasetPiiTool()), 'dataset-card: dataset_pii tool')
   ctx.effect(() => ctx.tools.register(makeDatasetCardTool(runtime)), 'dataset-card: dataset_card tool')
+  ctx.effect(() => ctx.tools.register(makeDatasetCopyrightAuditTool()), 'dataset-card: dataset_copyright_audit tool')
+  ctx.effect(() => ctx.tools.register(makeDatasetAttributionManifestTool()), 'dataset-card: dataset_attribution_manifest tool')
 }
