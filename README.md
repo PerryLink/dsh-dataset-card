@@ -26,7 +26,7 @@ Install into your DeepSeek Harness profile:
 dsh plugin --profile <name> add dsh-research-core dsh-dataset-card
 ```
 
-Run `dataset_inspect` on a local dataset file, review grouped privacy risks with `dataset_pii`, and generate a publication-ready Datasheet with `dataset_card`.
+Try a first prompt in chat: `Run dataset_inspect and dataset_pii on ./data/sample.csv, then generate a 7-section Datasheet with dataset_card`.
 
 ## Core Capabilities
 

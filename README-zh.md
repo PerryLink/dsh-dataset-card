@@ -26,7 +26,7 @@
 dsh plugin --profile <name> add dsh-research-core dsh-dataset-card
 ```
 
-对本地数据集运行 `dataset_inspect` 完成画像，调用 `dataset_pii` 查看分级隐私风险与处置建议，再通过 `dataset_card` 导出规范的数据集说明卡片。
+安装后在对话中直接试一句：`用 dataset_inspect 和 dataset_pii 扫描 ./data/sample.csv 的字段画像与脱敏隐私风险，再用 dataset_card 生成七段式数据集说明卡`。
 
 ## 核心能力
 

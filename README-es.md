@@ -93,6 +93,8 @@ Versión actual `0.2.1`.
 ```sh
 dsh plugin --profile <name> add dsh-research-core dsh-dataset-card
 dsh --profile <name> --dump-config | grep dsh-dataset-card
+# Windows PowerShell
+dsh --profile <name> --dump-config | Select-String dsh-dataset-card
 ```
 
 ## Configuración
