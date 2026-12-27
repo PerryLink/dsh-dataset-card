@@ -34,6 +34,7 @@ export function makeDatasetInspectTool(runtime: DatasetRuntime) {
       '',
       'An inspection is a sample profile, not a privacy audit: absence of a finding does not prove the dataset is de-identified.',
     ].join('\n'),
+    isConcurrencySafe: (args: unknown) => (args as { persist?: boolean } | undefined)?.persist === false,
     parameters: {
       path: { type: 'string', required: true, description: 'Workspace-relative dataset file.' },
       label: { type: 'string', description: 'Human label (default: the path).' },
@@ -54,7 +55,8 @@ export function makeDatasetInspectTool(runtime: DatasetRuntime) {
         ]
       },
     },
-    async execute(args: unknown) {
+    async execute(args: unknown, exec?: { signal?: AbortSignal }) {
+      if (exec?.signal?.aborted) return { ok: false as const, error: { code: 'ABORTED', message: 'dataset_inspect cancelled' } }
       const request = args as Parameters<DatasetRuntime['inspect']>[0]
       try {
         const result = await runtime.inspect(request)

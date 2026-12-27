@@ -98,7 +98,7 @@ function decodeDataset(bytes: Uint8Array): string {
 export class DatasetRuntime {
   readonly config: ResolvedConfig
 
-  readonly #service: EvidencePort | undefined
+  #service: EvidencePort | undefined
   readonly #now: () => Date
   #store: EvidenceStore | undefined
 
@@ -106,6 +106,11 @@ export class DatasetRuntime {
     this.config = options.config
     this.#service = options.service
     this.#now = options.now ?? (() => new Date())
+  }
+
+  /** Bind or release the live `ctx.researchEvidence` service on Cordis reactive mount/unload. */
+  setService(service: EvidencePort | undefined): void {
+    this.#service = service
   }
 
   /** Current ISO timestamp. */

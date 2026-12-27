@@ -57,6 +57,7 @@ export type { DiscoverDatasetOptions, DiscoveredDatasetResult } from './copyrigh
  * @param config - raw plugin config.
  */
 export function apply(ctx: Context, config: ConfigShape): void {
+  if ((ctx as { fiber?: { signal?: AbortSignal } }).fiber?.signal?.aborted) return
   const resolved = resolveConfig(config)
   const logger = ctx.logger('dataset-card')
   if (!resolved.enabled) {
@@ -67,6 +68,14 @@ export function apply(ctx: Context, config: ConfigShape): void {
   const runtime = new DatasetRuntime({ config: resolved, ...(service === undefined ? {} : { service }) })
   if (service === undefined) {
     logger.info(`ctx.researchEvidence is not mounted; using a local core store under ${resolved.root}`)
+  }
+  if (typeof ctx.inject === 'function') {
+    ctx.inject(['researchEvidence'], (evCtx) => {
+      const live = evCtx.get('researchEvidence') as EvidencePort | undefined
+      if (live === undefined) return
+      runtime.setService(live)
+      evCtx.effect(() => () => { runtime.setService(undefined) }, 'dataset-card: researchEvidence binding')
+    })
   }
   ctx.effect(() => ctx.tools.register(makeDatasetInspectTool(runtime)), 'dataset-card: dataset_inspect tool')
   ctx.effect(() => ctx.tools.register(makeDatasetPiiTool()), 'dataset-card: dataset_pii tool')

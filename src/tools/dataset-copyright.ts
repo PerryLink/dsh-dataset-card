@@ -55,6 +55,7 @@ export function makeDatasetCopyrightAuditTool() {
     name: 'dataset_copyright_audit',
     description:
       'Audit a single dataset or mixture Data-BOM offline for training copyright compliance (SPDX license, license laundering, CC-BY-NC block, ShareAlike/OpenRAIL-M flow-down, CN biometric/personality gate, synthetic teacher ToS & GB 45438-2025, TC260-003 thresholds, EU AI Act Art. 53(1)(d) summary) and emit an item-by-item checkable Markdown checklist.',
+    isConcurrencySafe: () => true,
     parameters: {
       datasets: {
         type: 'json',
@@ -87,7 +88,8 @@ export function makeDatasetCopyrightAuditTool() {
         return [{ type: 'text', text: report.checklistMarkdown }]
       },
     },
-    async execute(args: unknown) {
+    async execute(args: unknown, exec?: { signal?: AbortSignal }) {
+      if (exec?.signal?.aborted) return { ok: false as const, error: { code: 'ABORTED', message: 'dataset_copyright_audit cancelled' } }
       const req = args as {
         datasets?: DatasetBomEntry[]
         commercialUse?: boolean
@@ -116,6 +118,7 @@ export function makeDatasetAttributionManifestTool() {
     name: 'dataset_attribution_manifest',
     description:
       'Generate a structured NOTICE / ATTRIBUTION manifest for all datasets in a training mixture that require attribution or OpenRAIL Attachment A flow-down.',
+    isConcurrencySafe: () => true,
     parameters: {
       datasets: {
         type: 'json',
@@ -138,7 +141,8 @@ export function makeDatasetAttributionManifestTool() {
         return [{ type: 'text', text: lines.join('\n') }]
       },
     },
-    async execute(args: unknown) {
+    async execute(args: unknown, exec?: { signal?: AbortSignal }) {
+      if (exec?.signal?.aborted) return { ok: false as const, error: { code: 'ABORTED', message: 'dataset_attribution_manifest cancelled' } }
       const req = args as { datasets?: DatasetBomEntry[] }
       if (!Array.isArray(req.datasets) || req.datasets.length === 0) {
         return {
@@ -161,6 +165,7 @@ export function makeDatasetCopyrightDiscoverTool() {
     name: 'dataset_copyright_discover',
     description:
       'Scan one or more local dataset directories offline for HuggingFace README.md YAML frontmatter, dataset_info.json, datapackage.json, Croissant JSON-LD, LICENSE, and NOTICE files, normalize into DatasetBomEntry records, and optionally run dataset_copyright_audit immediately.',
+    isConcurrencySafe: () => true,
     parameters: {
       dirPath: {
         type: 'string',
@@ -207,7 +212,8 @@ export function makeDatasetCopyrightDiscoverTool() {
         return [{ type: 'text', text: lines.join('\n') }]
       },
     },
-    async execute(args: unknown) {
+    async execute(args: unknown, exec?: { signal?: AbortSignal }) {
+      if (exec?.signal?.aborted) return { ok: false as const, error: { code: 'ABORTED', message: 'dataset_copyright_discover cancelled' } }
       const req = args as {
         dirPath?: string
         dirPaths?: string[]

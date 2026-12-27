@@ -34,6 +34,7 @@ export function makeDatasetCardTool(runtime: DatasetRuntime) {
       '',
       'Sections: Motivation, Composition, Collection, Preprocessing, Uses, Distribution, Maintenance — each missing one is listed and becomes a SARIF warning. The card includes the redacted privacy findings and the inspection issues, with the Markdown and JSON forms.',
     ].join('\n'),
+    isConcurrencySafe: () => true,
     parameters: {
       inspection: { type: 'json', required: true, description: 'The inspection from dataset_inspect.' },
       title: { type: 'string' },
@@ -58,7 +59,8 @@ export function makeDatasetCardTool(runtime: DatasetRuntime) {
         return [{ type: 'text', text: `${result.markdown}\n\n_Missing sections: ${result.card.missingSections.join(', ') || 'none'}._` }]
       },
     },
-    async execute(args: unknown) {
+    async execute(args: unknown, exec?: { signal?: AbortSignal }) {
+      if (exec?.signal?.aborted) return { ok: false as const, error: { code: 'ABORTED', message: 'dataset_card cancelled' } }
       const request = args as { inspection?: DatasetInspection } & CardInput
       const problem = inspectionProblem(request.inspection)
       if (problem !== undefined) {

@@ -29,6 +29,7 @@ export function makeDatasetPiiTool() {
       '',
       'Groups redacted findings by kind and risk, states what to do next (de-identify, restrict access, record consent), and repeats that this is a pattern scan of a sample — not a guarantee that the dataset is anonymous.',
     ].join('\n'),
+    isConcurrencySafe: () => true,
     parameters: {
       inspection: { type: 'json', required: true, description: 'The inspection from dataset_inspect.' },
     },
@@ -40,7 +41,8 @@ export function makeDatasetPiiTool() {
         return [{ type: 'text', text: `dataset_pii: risk ${result.summary.risk}; kinds ${Object.entries(result.summary.byKind).map(([kind, count]) => `${kind}×${count}`).join(', ') || 'none'}` }]
       },
     },
-    async execute(args: unknown) {
+    async execute(args: unknown, exec?: { signal?: AbortSignal }) {
+      if (exec?.signal?.aborted) return { ok: false as const, error: { code: 'ABORTED', message: 'dataset_pii cancelled' } }
       const request = args as { inspection?: DatasetInspection }
       const problem = inspectionProblem(request.inspection)
       if (problem !== undefined) {
