@@ -54,7 +54,7 @@ export function makeDatasetCopyrightAuditTool() {
   return defineTool({
     name: 'dataset_copyright_audit',
     description:
-      'Audit a single dataset or mixture Data-BOM offline for training copyright compliance (SPDX license, license laundering, CC-BY-NC block, ShareAlike/OpenRAIL-M flow-down, CN biometric/personality gate, synthetic teacher ToS & GB 45438-2025, TC260-003 thresholds, EU AI Act Art. 53(1)(d) summary) and emit an item-by-item checkable Markdown checklist.',
+      'Audit a single dataset or mixture Data-BOM offline for training copyright compliance (SPDX license, license laundering, CC-BY-NC block, ShareAlike/OpenRAIL-M flow-down, CN biometric/personality…',
     isConcurrencySafe: () => true,
     parameters: {
       datasets: {
@@ -164,7 +164,7 @@ export function makeDatasetCopyrightDiscoverTool() {
   return defineTool({
     name: 'dataset_copyright_discover',
     description:
-      'Scan one or more local dataset directories offline for HuggingFace README.md YAML frontmatter, dataset_info.json, datapackage.json, Croissant JSON-LD, LICENSE, and NOTICE files, normalize into DatasetBomEntry records, and optionally run dataset_copyright_audit immediately.',
+      'Scan one or more local dataset directories offline for HuggingFace README.md YAML frontmatter, dataset_info.json, datapackage.json, Croissant JSON-LD, LICENSE, and NOTICE files, normalize into…',
     isConcurrencySafe: () => true,
     parameters: {
       dirPath: {

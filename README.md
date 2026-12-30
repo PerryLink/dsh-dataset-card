@@ -1,12 +1,10 @@
 # dsh-dataset-card
 
-[简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
+English | [简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 **Profile research datasets, detect pattern-redacted PII risks, and generate 7-section Datasheet cards without ever storing raw rows in the evidence store.**
 
-[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![Node](https://img.shields.io/badge/node-%5E22.19.0%20%7C%7C%20%3E%3D24.9.0-brightgreen.svg)]()
-
-[简体中文](README-zh.md)
+[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![Node](https://img.shields.io/badge/node-%5E24.22.3%20%7C%7C%20%3E%3D26.13.1-339933?style=flat-square&labelColor=2B3245)](package.json)
 
 ![dsh-dataset-card real tool-result card in DeepSeek Harness Web UI](docs/assets/dsh-dataset-card-tool-card-2026-12-13.png)
 
@@ -15,9 +13,9 @@
 <!-- /automd:npm-downloads -->
 
 
-### 装完后第一句试试
+### Try This First
 
-> 使用 dsh-dataset-card 对当前工作区执行一次快速检查并输出结构化摘要。
+> Run `dataset_inspect` and `dataset_pii` on `./data/sample.csv`, then generate a 7-section Datasheet with `dataset_card`.
 
 ## Overview
 
@@ -73,8 +71,8 @@ Row caps, supported encodings, PII pattern rules, and full tool parameters are d
 ## Compatibility
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.4.0-rc.1` · Node.js `^22.19.0 || >=24.9.0` · OS: Windows / macOS / Linux · License: Apache-2.0
-<!-- automd:compat -->
+DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` (adapted for `0.4.1-alpha.1` PTC default mode) · Node.js `^24.22.3 || >=26.13.1` · OS: Windows / macOS / Linux · License: Apache-2.0
+<!-- /automd:compat -->
 
 ## Extensions & Advanced Usage
 
@@ -107,3 +105,4 @@ Licensed under the [Apache-2.0 License](LICENSE). Community plugin, not affiliat
 ### 从 DSH Desktop 市场安装
 
 所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
+<!-- /automd:footer -->
